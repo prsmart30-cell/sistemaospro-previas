@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selectus Móveis Planejados — Salvador/BA</title>
+<meta name="description" content="Móveis planejados em Salvador/BA. Monte seu pedido de orçamento e envie organizado pelo WhatsApp.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c1712;--gold:#c79a4b;--gold2:#e6c98a;--bg:#faf7f2;--muted:#6b6259;--green:#25d366}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.demo-bar{background:var(--ink);color:#f3e9d7;text-align:center;font-size:13px;padding:8px 16px}
+.top{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid #ece3d5}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:26px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:10px;letter-spacing:.34em;color:var(--muted);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#062b16;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(37,211,102,.28)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.hero{background:radial-gradient(circle at 88% 12%,rgba(199,154,75,.38),transparent 30%),radial-gradient(circle at 8% 92%,rgba(199,154,75,.18),transparent 32%),linear-gradient(140deg,#171208,#2a1f10 58%,#141210);color:#fff;padding:70px 0 62px}
+.badge{display:inline-block;border:1px solid rgba(230,201,138,.55);color:var(--gold2);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.02;margin:0 0 18px;max-width:760px}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:clamp(17px,2.4vw,21px);max-width:640px;color:#efe8da;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.proof div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;font-size:15px;color:#efe8da}
+.proof b{display:block;font-size:19px;color:#fff;margin-bottom:4px}
+section{padding:62px 0}
+.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h2{font-size:clamp(29px,4.5vw,44px);line-height:1.1;margin:8px 0 14px}
+.lead{color:var(--muted);max-width:700px;font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.card{border:1px solid #ece3d5;border-radius:22px;padding:26px;background:#fff;box-shadow:0 10px 30px rgba(28,23,18,.05)}
+.card .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:14px;background:#f6ecda}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p{color:var(--muted);margin:0}
+.steps{background:#fff;border-top:1px solid #ece3d5;border-bottom:1px solid #ece3d5}
+.stepnum{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font-weight:900;margin-bottom:14px}
+.quote{background:linear-gradient(140deg,#fff,#f6ecda);border:1px solid #eadfc9;border-radius:28px;padding:32px;margin-top:30px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+label{font-weight:700;font-size:14px;display:block}
+select,input{width:100%;margin-top:7px;padding:14px;border:1px solid #ddd2bd;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.preview-msg{background:#e7f6ec;border:1px solid #bfe6cc;border-radius:16px;padding:16px 18px;font-size:15px;white-space:pre-line;margin-bottom:20px;color:#173d24}
+.preview-msg b{display:block;margin-bottom:6px;color:#0d5c2c}
+.faq details{border-bottom:1px solid #ece3d5;padding:18px 0}
+.faq summary{font-weight:800;cursor:pointer;font-size:17px}
+.faq p{color:var(--muted);margin:10px 0 0}
+.cta{background:var(--ink);color:#fff;text-align:center}
+.cta p{color:#ddd2bd}
+.footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+.float{position:fixed;right:18px;bottom:18px;z-index:6}
+@media(max-width:760px){.grid,.proof,.form{grid-template-columns:1fr}.hero{padding:50px 0 46px}.nav .btn{padding:10px 16px}.logo{font-size:22px}section{padding:46px 0}.quote{padding:22px}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Prévia demonstrativa — página de exemplo para a Selectus ver como fica. Fotos, textos e dados oficiais entram na página final.</div>
+<header class="top"><div class="wrap nav">
+<a class="logo" href="#">SELECTUS<span>.</span><small>MÓVEIS PLANEJADOS</small></a>
+<a class="btn" href="https://wa.me/5571981137223?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20m%C3%B3veis%20planejados.">WhatsApp</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="badge">Móveis planejados · Salvador/BA</span>
+<h1>Seu ambiente planejado, <span>do seu jeito.</span></h1>
+<p>Cozinha, quarto e sala sob medida para o seu espaço. Monte o pedido aqui e ele já chega organizado no nosso WhatsApp — sem precisar explicar tudo do zero na conversa.</p>
+<div class="actions"><a class="btn" href="#orcamento">Montar pedido de orçamento</a><a class="btn ghost" href="#ambientes">Ver ambientes</a></div>
+<div class="proof">
+<div><b>Sob medida</b>Móveis pensados para o tamanho real do seu ambiente.</div>
+<div><b>Pedido organizado</b>Você escolhe as opções e a mensagem chega pronta.</div>
+<div><b>Salvador/BA</b>Atendimento pelo WhatsApp, direto com a loja.</div>
+</div>
+</div></section>
+<section id="ambientes"><div class="wrap">
+<div class="eyebrow">Ambientes</div><h2>Planejados para a sua casa</h2>
+<p class="lead">Escolha o ambiente e conte o que você precisa. A gente cuida do resto.</p>
+<div class="grid">
+<article class="card"><div class="icon">🍳</div><h3>Cozinha</h3><p>Armários e organização para aproveitar cada medida do espaço.</p></article>
+<article class="card"><div class="icon">🛏️</div><h3>Quarto</h3><p>Guarda-roupas e soluções de armazenamento sob medida.</p></article>
+<article class="card"><div class="icon">🛋️</div><h3>Sala</h3><p>Painéis e móveis que valorizam o ambiente de estar.</p></article>
+</div></div></section>
+<section class="steps"><div class="wrap">
+<div class="eyebrow">Como funciona</div><h2>Simples, em 3 passos</h2>
+<div class="grid">
+<article class="card"><div class="stepnum">1</div><h3>Monte o pedido</h3><p>Escolha o ambiente, o tipo de móvel e as medidas aproximadas aqui na página.</p></article>
+<article class="card"><div class="stepnum">2</div><h3>Envie no WhatsApp</h3><p>A mensagem já chega organizada para a Selectus, com tudo que você escolheu.</p></article>
+<article class="card"><div class="stepnum">3</div><h3>Receba o retorno</h3><p>Com o pedido claro, a loja responde mais rápido e já no ponto certo da conversa.</p></article>
+</div></div></section>
+<section id="orcamento"><div class="wrap">
+<div class="eyebrow">Orçamento</div><h2>Monte seu pedido</h2>
+<p class="lead">Preencha o básico e toque em enviar. A mensagem chega pronta no WhatsApp da Selectus.</p>
+<div class="quote">
+<div class="form">
+<label>Seu nome<input id="nome" placeholder="Ex.: Maria" autocomplete="name"></label>
+<label>Ambiente<select id="ambiente"><option>Cozinha</option><option>Quarto</option><option>Sala</option><option>Outro ambiente</option></select></label>
+<label>Tipo de móvel<input id="movel" placeholder="Ex.: armário de cozinha, guarda-roupa, painel de TV"></label>
+<label>Medidas aproximadas<input id="medidas" placeholder="Ex.: parede de 3,20 m"></label>
+<label>Prazo desejado<select id="prazo"><option>Ainda não sei</option><option>O quanto antes</option><option>Em até 30 dias</option><option>Em 1 a 3 meses</option><option>Só pesquisando por enquanto</option></select></label>
+<label>Detalhes (opcional)<input id="detalhes" placeholder="Cores, o que precisa guardar, referências..."></label>
+</div>
+<div class="preview-msg"><b>É assim que sua mensagem chega:</b><span id="preview"></span></div>
+<a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5571981137223">Enviar pedido no WhatsApp</a>
+</div></div></section>
+<section class="faq"><div class="wrap">
+<div class="eyebrow">Dúvidas frequentes</div><h2>Perguntas e respostas</h2>
+<details><summary>Preciso ter as medidas exatas para pedir orçamento?</summary><p>Não para o primeiro contato. Medidas aproximadas já ajudam a loja a entender o tamanho do projeto e dar o próximo passo com você.</p></details>
+<details><summary>Como funciona o pedido por aqui?</summary><p>Você escolhe o ambiente e preenche o básico na página. Ao tocar em enviar, a mensagem chega organizada no WhatsApp da Selectus, sem você precisar digitar tudo.</p></details>
+<details><summary>Quais ambientes vocês fazem?</summary><p>Móveis planejados para cozinha, quarto e sala. Se for outro ambiente, escolha “Outro ambiente” no formulário e conte o que precisa.</p></details>
+<details><summary>Onde a Selectus atende?</summary><p>Em Salvador/BA, com atendimento pelo WhatsApp. Chame no botão verde para falar direto com a loja.</p></details>
+</div></section>
+<section class="cta"><div class="wrap"><h2>Pronto para planejar seu ambiente?</h2><p>Monte o pedido em menos de um minuto e envie pelo WhatsApp.</p><a class="btn" href="#orcamento">Montar pedido de orçamento</a></div></section>
+</main>
+<footer class="footer"><div class="wrap">Selectus Móveis Planejados · Salvador/BA · WhatsApp (71) 98113-7223<br>Prévia demonstrativa — dados e fotos oficiais serão confirmados na página final.</div></footer>
+<a class="btn float" href="https://wa.me/5571981137223?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20de%20m%C3%B3veis%20planejados.">WhatsApp</a>
+<script>
+const $=id=>document.getElementById(id);
+function montar(){
+const nome=$('nome').value.trim()||'a informar';
+const ambiente=$('ambiente').value;
+const movel=$('movel').value.trim()||'a informar';
+const medidas=$('medidas').value.trim()||'a informar';
+const prazo=$('prazo').value;
+const detalhes=$('detalhes').value.trim();
+let t='Olá! Quero um orçamento de móveis planejados.\nNome: '+nome+'\nAmbiente: '+ambiente+'\nTipo de móvel: '+movel+'\nMedidas aproximadas: '+medidas+'\nPrazo desejado: '+prazo;
+if(detalhes)t+='\nDetalhes: '+detalhes;
+$('preview').textContent=t;
+$('enviar').href='https://wa.me/5571981137223?text='+encodeURIComponent(t);
+}
+document.querySelectorAll('select,input').forEach(x=>x.addEventListener('input',montar));
+montar();
+</script>
+</body>
+</html>
