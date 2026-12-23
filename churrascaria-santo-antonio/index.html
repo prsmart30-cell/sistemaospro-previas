@@ -61,6 +61,13 @@ select,input{width:100%;margin-top:7px;padding:14px;border:1px solid #ddd2bd;bor
 .status{display:none;margin-top:18px;background:#fff;color:#1c1008;border-radius:20px;padding:18px}.status.on{display:block}.track{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:13px;font-weight:800}.track div{opacity:.28}.track div.on{opacity:1;color:#15803d}.dot{width:34px;height:34px;border-radius:50%;background:#e7ddd2;display:grid;place-items:center;margin:0 auto 6px;font-size:18px}.track div.on .dot{background:#22c55e;color:#fff}
 .gazeta{background:linear-gradient(90deg,#061a4d,#0b3aa8);color:#fff;border-radius:26px;padding:26px;display:flex;gap:18px;align-items:center}.gazeta .g{font-size:64px;font-weight:1000;line-height:1}.gazeta p{color:#dbeafe;margin:5px 0 0}
 @media(max-width:640px){.ask{grid-template-columns:1fr}.ask button{padding:14px}.track{font-size:11px}.garcom{padding:22px}}
+
+.painel{background:#070b14;color:#fff;border-radius:30px;padding:30px;border:1px solid rgba(0,229,255,.35);box-shadow:0 28px 80px rgba(0,0,0,.4)}
+.painel .lead{color:#b9d7ea}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.kpi{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px}.kpi b{font-size:34px;color:#4ade80;display:block}.kpi span{color:#b9d7ea;font-weight:700}
+.feed{display:grid;gap:10px}.order{display:flex;justify-content:space-between;gap:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px 16px;animation:pop .5s ease}.order b{color:#ffd166}.order span{color:#b9d7ea}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rede{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}.loja{border-radius:18px;padding:16px;background:linear-gradient(150deg,#1d100b,#120806);color:#fff;border:1px solid rgba(255,180,0,.3)}.loja b{display:block;font-size:17px}.loja span{color:#ffd166;font-size:13px;font-weight:800}.loja.dim{opacity:.45}
+@media(max-width:640px){.kpis,.rede{grid-template-columns:1fr 1fr}.painel{padding:22px}}
 @media(max-width:760px){.grid,.proof,.form{grid-template-columns:1fr}.hero{padding:50px 0 46px}.nav .btn{padding:10px 16px}.logo{font-size:22px}section{padding:46px 0}.quote{padding:22px}.actions .btn{flex:1}}
 </style>
 </head>
@@ -128,6 +135,21 @@ select,input{width:100%;margin-top:7px;padding:14px;border:1px solid #ddd2bd;bor
 </div><p style="color:#6f5a4d;margin-bottom:0">Simulação da experiência. Na versão da casa, o status acompanha o pedido real.</p></div>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="gazeta"><div class="g">G</div><div><h2 style="margin:0">Sua loja dentro da Gazeta de Alexandria</h2><p>Não é só uma página: é a vitrine da cidade apontando para o seu WhatsApp. Quem lê a notícia vê sua loja e pede em segundos.</p></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="painel">
+<div class="eyebrow">Painel do dono</div><h2>Você vê o dinheiro entrando.</h2>
+<p class="lead">Enquanto o garçom digital atende, o dono acompanha pedidos, ticket e horário de pico — sem caçar conversa perdida no WhatsApp. Simulação demonstrativa:</p>
+<div class="kpis"><div class="kpi"><b id="kPedidos">0</b><span>pedidos hoje</span></div><div class="kpi"><b id="kValor">R$ 0</b><span>em pedidos</span></div><div class="kpi"><b>20s</b><span>tempo médio p/ pedir</span></div></div>
+<div class="feed" id="feed"></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap">
+<div class="eyebrow">Alexandria Digital</div><h2>A cidade inteira numa vitrine só.</h2>
+<p class="lead">Quem entra pela Gazeta encontra comida, mercado, farmácia e serviços — e pede sem sair da página. Cada categoria tem vagas limitadas: quem entra primeiro, fica na frente.</p>
+<div class="rede">
+<div class="loja"><span>● NO AR (AMOSTRA)</span><b>Churrascaria Santo Antônio</b>Carne na brasa · buffet</div>
+<div class="loja dim"><span>○ VAGA ABERTA</span><b>Mercado</b>Encarte vivo + lista</div>
+<div class="loja dim"><span>○ VAGA ABERTA</span><b>Farmácia</b>Pedido + retirada</div>
+<div class="loja dim"><span>○ VAGA ABERTA</span><b>Lanche / Pizza</b>Cardápio + delivery</div>
+</div></div></section>
 <section class="faq"><div class="wrap">
 <div class="eyebrow">Dúvidas frequentes</div><h2>Perguntas e respostas</h2>
 <details><summary>Os preços já estão na página?</summary><p>Nesta prévia, não. Itens e preços oficiais entram na página final com o cardápio da casa; aqui você testa como o pedido chega organizado.</p></details>
@@ -172,6 +194,12 @@ $('askbtn').onclick=()=>{const v=$('pergunta').value.trim();if(v){responder(v);$
 $('pergunta').addEventListener('keydown',e=>{if(e.key==='Enter')$('askbtn').click()});
 $('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){bubble('Neste aparelho o microfone da página não abriu. Escreva seu pedido que eu entendo do mesmo jeito.','bot');return}const rec=new SR();rec.lang='pt-BR';rec.onresult=e=>{const v=e.results[0][0].transcript;$('pergunta').value=v;responder(v)};rec.onerror=()=>bubble('Não consegui ouvir. Tenta de novo ou escreve aqui.','bot');rec.start();bubble('Pode falar… estou ouvindo 🎙️','bot')};
 
+
+const pedidos=[['Maria','Churrasco p/ 4',128],['João','Buffet completo',46],['Ana','Espetinho x6',72],['Carlos','Encomenda família',210],['Lúcia','Churrasco p/ 2',84]];
+let pi=0,total=0;const feed=$('feed');
+function novoPedido(){if(pi>=pedidos.length)return;const[n,i,v]=pedidos[pi++];total+=v;const d=document.createElement('div');d.className='order';d.innerHTML='<div><b>'+n+'</b> · '+i+'</div><span>R$ '+v+',00 · agora</span>';feed.prepend(d);$('kPedidos').textContent=pi;$('kValor').textContent='R$ '+total+',00'}
+const obs=new IntersectionObserver(e=>{if(e[0].isIntersecting){novoPedido();const iv=setInterval(()=>{novoPedido();if(pi>=pedidos.length)clearInterval(iv)},1400);obs.disconnect()}},{threshold:.3});
+obs.observe(feed);
 </script>
 </body>
 </html>
