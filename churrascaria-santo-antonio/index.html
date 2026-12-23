@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Churrascaria Santo Antônio — Alexandria/RN</title>
+<meta name="description" content="Cardápio vivo da Churrascaria Santo Antônio em Alexandria/RN. Monte o pedido e envie organizado pelo WhatsApp.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#160806;--gold:#ffb400;--gold2:#ffd166;--bg:#fff8f0;--muted:#6f5a4d;--green:#25d366}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.demo-bar{background:var(--ink);color:#f3e9d7;text-align:center;font-size:13px;padding:8px 16px}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,248,240,.96);backdrop-filter:blur(10px);border-bottom:1px solid #f0ddc8}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-weight:900;letter-spacing:.14em;font-size:26px}
+.logo span{color:var(--gold)}
+.logo small{display:block;font-size:10px;letter-spacing:.34em;color:var(--muted);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--green);color:#062b16;font-weight:800;padding:14px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(37,211,102,.28)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);box-shadow:none}
+.hero{background:linear-gradient(90deg,rgba(10,4,2,.94) 0%,rgba(10,4,2,.78) 48%,rgba(10,4,2,.18) 100%),url(capa.png) center 28%/cover no-repeat;color:#fff;padding:86px 0 72px;min-height:88svh;display:flex;align-items:center}
+.badge{display:inline-block;border:1px solid rgba(230,201,138,.55);color:var(--gold2);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,7vw,68px);line-height:1.02;margin:0 0 18px;max-width:760px}
+.hero h1 span{color:var(--gold2)}
+.hero p{font-size:clamp(17px,2.4vw,21px);max-width:640px;color:#efe8da;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.proof div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;font-size:15px;color:#efe8da}
+.proof b{display:block;font-size:19px;color:#fff;margin-bottom:4px}
+section{padding:62px 0}
+.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:12px}
+h2{font-size:clamp(29px,4.5vw,44px);line-height:1.1;margin:8px 0 14px}
+.lead{color:var(--muted);max-width:700px;font-size:18px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.card{border:1px solid #ece3d5;border-radius:22px;padding:26px;background:#fff;box-shadow:0 10px 30px rgba(28,23,18,.05)}
+.card .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:14px;background:#f6ecda}
+.card h3{margin:0 0 8px;font-size:21px}
+.card p{color:var(--muted);margin:0}
+.steps{background:#fff;border-top:1px solid #ece3d5;border-bottom:1px solid #f0ddc8}
+.stepnum{width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--gold2);display:grid;place-items:center;font-weight:900;margin-bottom:14px}
+.quote{background:linear-gradient(140deg,#fff,#f6ecda);border:1px solid #eadfc9;border-radius:28px;padding:32px;margin-top:30px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+label{font-weight:700;font-size:14px;display:block}
+select,input{width:100%;margin-top:7px;padding:14px;border:1px solid #ddd2bd;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.preview-msg{background:#e7f6ec;border:1px solid #bfe6cc;border-radius:16px;padding:16px 18px;font-size:15px;white-space:pre-line;margin-bottom:20px;color:#173d24}
+.preview-msg b{display:block;margin-bottom:6px;color:#0d5c2c}
+.faq details{border-bottom:1px solid #f0ddc8;padding:18px 0}
+.faq summary{font-weight:800;cursor:pointer;font-size:17px}
+.faq p{color:var(--muted);margin:10px 0 0}
+.cta{background:var(--ink);color:#fff;text-align:center}
+.cta p{color:#ddd2bd}
+.footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+.float{position:fixed;right:18px;bottom:18px;z-index:6}
+@media(max-width:760px){.grid,.proof,.form{grid-template-columns:1fr}.hero{padding:50px 0 46px}.nav .btn{padding:10px 16px}.logo{font-size:22px}section{padding:46px 0}.quote{padding:22px}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="demo-bar">Prévia demonstrativa — cardápio vivo de exemplo. Itens, preços e fotos oficiais entram na página final.</div>
+<header class="top"><div class="wrap nav">
+<a class="logo" href="#">SANTO ANTÔNIO<span>.</span><small>CHURRASCARIA · ALEXANDRIA/RN</small></a>
+<a class="btn" href="https://wa.me/5584992349023?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido.">WhatsApp</a>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<span class="badge">● Cardápio vivo · Alexandria/RN</span>
+<h1>Apontou. Pediu. <span>Chegou.</span></h1>
+<p>Carne na brasa e buffet completo. O cliente monta o pedido aqui e ele cai organizado no WhatsApp da casa — sem conversa perdida, sem pedido confuso.</p>
+<div class="actions"><a class="btn" href="#orcamento">Montar meu pedido</a><a class="btn ghost" href="#ambientes">Ver como funciona</a></div>
+<div class="proof">
+<div><b>20 segundos</b>Do desejo ao pedido pronto no WhatsApp.</div>
+<div><b>Pedido organizado</b>Item, quantidade, nome e observação numa mensagem só.</div>
+<div><b>Alexandria/RN</b>Direto com a Churrascaria Santo Antônio.</div>
+</div>
+</div></section>
+<section id="como"><div class="wrap">
+<div class="eyebrow">O desejo</div><h2>Hoje é dia de churrasco</h2>
+<p class="lead">Escolha, monte e envie. A casa confirma valor e horário no WhatsApp.</p>
+<div class="grid">
+<article class="card"><div class="icon">🔥</div><h3>Carne na brasa</h3><p>Espetos e cortes saindo da brasa, do jeito que Alexandria gosta.</p></article>
+<article class="card"><div class="icon">🍽️</div><h3>Buffet completo</h3><p>Almoço completo para comer bem sem complicação.</p></article>
+<article class="card"><div class="icon">👨‍👩‍👧‍👦</div><h3>Encomenda em grupo</h3><p>Família, amigos ou empresa: pedido organizado numa mensagem só.</p></article>
+</div></div></section>
+<section class="steps"><div class="wrap">
+<div class="eyebrow">Como funciona</div><h2>Simples, em 3 passos</h2>
+<div class="grid">
+<article class="card"><div class="stepnum">1</div><h3>Monte o pedido</h3><p>Escolha o item, a quantidade e conte a observação aqui na página.</p></article>
+<article class="card"><div class="stepnum">2</div><h3>Envie no WhatsApp</h3><p>A mensagem já chega organizada para a casa, com tudo que você escolheu.</p></article>
+<article class="card"><div class="stepnum">3</div><h3>Receba o retorno</h3><p>Com o pedido claro, a casa confirma valor e horário sem vai-e-vem.</p></article>
+</div></div></section>
+<section id="orcamento"><div class="wrap">
+<div class="eyebrow">Pedido vivo</div><h2>Monte seu pedido</h2>
+<p class="lead">Preencha o básico e toque em enviar. A mensagem chega pronta no WhatsApp da Churrascaria Santo Antônio.</p>
+<div class="quote">
+<div class="form">
+<label>Seu nome<input id="nome" placeholder="Ex.: Maria" autocomplete="name"></label>
+<label>Item<select id="ambiente"><option>Churrasco na brasa</option><option>Buffet completo</option><option>Espetinho</option><option>Encomenda para família/grupo</option></select></label>
+<label>Quantidade<input id="movel" type="number" min="1" value="1"></label>
+<label>Retirada ou entrega<input id="medidas" placeholder="Ex.: retirada às 19h"></label>
+<label>Horário desejado<select id="prazo"><option>O quanto antes</option><option>Hoje no almoço</option><option>Hoje à noite</option><option>Encomenda para outro dia</option></select></label>
+<label>Observação<input id="detalhes" placeholder="Ponto da carne, acompanhamentos, endereço..."></label>
+</div>
+<div class="preview-msg"><b>É assim que sua mensagem chega:</b><span id="preview"></span></div>
+<a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5584992349023">Enviar pedido no WhatsApp</a>
+</div></div></section>
+<section class="faq"><div class="wrap">
+<div class="eyebrow">Dúvidas frequentes</div><h2>Perguntas e respostas</h2>
+<details><summary>Os preços já estão na página?</summary><p>Nesta prévia, não. Itens e preços oficiais entram na página final com o cardápio da casa; aqui você testa como o pedido chega organizado.</p></details>
+<details><summary>Como funciona o pedido por aqui?</summary><p>Você escolhe o item e preenche o básico na página. Ao tocar em enviar, a mensagem chega organizada no WhatsApp da casa, sem você precisar digitar tudo.</p></details>
+<details><summary>O que dá para pedir?</summary><p>Churrasco na brasa, buffet completo, espetinho e encomendas. O cardápio oficial completo entra na versão final.</p></details>
+<details><summary>Onde fica a churrascaria?</summary><p>Em Alexandria/RN. Chame no botão verde para falar direto com a casa.</p></details>
+</div></section>
+<section class="cta"><div class="wrap"><h2>Bateu a fome?</h2><p>Monte o pedido em segundos e envie pelo WhatsApp.</p><a class="btn" href="#orcamento">Montar meu pedido</a></div></section>
+</main>
+<footer class="footer"><div class="wrap">Churrascaria Santo Antônio · Alexandria/RN · WhatsApp (84) 99234-9023<br>Prévia demonstrativa — dados e fotos oficiais serão confirmados na página final.</div></footer>
+<a class="btn float" href="https://wa.me/5584992349023?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido.">WhatsApp</a>
+<script>
+const $=id=>document.getElementById(id);
+function montar(){
+const nome=$('nome').value.trim()||'a informar';
+const ambiente=$('ambiente').value;
+const movel=$('movel').value.trim()||'a informar';
+const medidas=$('medidas').value.trim()||'a informar';
+const prazo=$('prazo').value;
+const detalhes=$('detalhes').value.trim();
+let t='Olá, Churrascaria Santo Antônio! Quero fazer um pedido.\nNome: '+nome+'\nItem: '+ambiente+'\nQuantidade: '+movel+'\nRetirada/entrega: '+medidas+'\nHorário: '+prazo;
+if(detalhes)t+='\nObservação: '+detalhes;
+t+='\nPode me confirmar o valor e o horário?';
+$('preview').textContent=t;
+$('enviar').href='https://wa.me/5584992349023?text='+encodeURIComponent(t);
+}
+document.querySelectorAll('select,input').forEach(x=>x.addEventListener('input',montar));
+montar();
+</script>
+</body>
+</html>
