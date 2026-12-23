@@ -1,0 +1,43 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farmácia Exemplar — Alexandria/RN</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff7f5;color:#2a1210}
+.wrap{max-width:980px;margin:auto;padding:22px}header{background:linear-gradient(150deg,#7f1d1d,#dc2626 55%,#16a34a);color:#fff;padding:44px 0 34px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800;color:#ffe4e6}h1{font-size:clamp(38px,8vw,72px);line-height:.95;margin:12px 0}
+.lead{font-size:19px;line-height:1.55;max-width:700px}.btn{display:inline-block;background:#16a34a;color:#fff;text-decoration:none;font-weight:900;padding:16px 24px;border-radius:999px;font-size:18px}
+.card{background:#fff;border:1px solid #f3d2c8;border-radius:28px;padding:28px;box-shadow:0 24px 70px rgba(127,29,29,.10);margin:24px 0}
+video,iframe{width:min(420px,100%);aspect-ratio:9/16;border:0;border-radius:24px;display:block;margin:auto;background:#000;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{background:#fef2f2;border:1px solid #fecaca;border-radius:20px;padding:18px}.mini b{font-size:26px;color:#dc2626;display:block}
+label{font-weight:800;display:block;margin:14px 0 6px}select,input,textarea{width:100%;padding:14px;border:1px solid #e7c9b8;border-radius:14px;font-size:16px}
+pre{white-space:pre-wrap;background:#111827;color:#d1fae5;padding:18px;border-radius:18px;line-height:1.5}small{color:#7c5a4d}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:20px}}</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Rua Benicio de Paiva, 256 · Alexandria/RN</div>
+<h1>Um exemplo<br>de saúde.</h1><p class="lead">A gente conhece seu nome, entende sua história e respeita seu bolso. Monte o pedido e envie organizado no WhatsApp.</p>
+<a class="btn" href="#pedido">Pedir pelo WhatsApp</a></div></header><main class="wrap">
+<section class="card"><div class="eyebrow" style="color:#dc2626">A farmácia de verdade</div><h2>Vídeo real da Exemplar</h2>
+<iframe src="https://www.instagram.com/reel/DJxNHaCS4tV/embed" loading="lazy" allowfullscreen title="Vídeo real da Farmácia Exemplar"></iframe>
+<p style="text-align:center"><a class="btn" target="_blank" rel="noopener" href="https://www.instagram.com/reel/DJxNHaCS4tV/">▶ Assistir ao vídeo real</a></p>
+<p><small>Vídeo oficial de @farmaciaexemplar: fachada, balcão e prateleiras reais da loja.</small></p></section>
+<section class="card"><div class="eyebrow" style="color:#dc2626">Apresentadora virtual</div><h2>Ela chama. Você pede.</h2>
+<video src="apresentadora.mp4" controls playsinline preload="metadata"></video>
+<p><small>Apresentadora virtual demonstrativa. Na versão da farmácia, ela entra sobre foto/vídeo real da loja, com produtos e preços reais.</small></p></section>
+<section class="grid"><div class="mini"><b>23 mil</b>seguidores no Instagram</div>
+<div class="mini"><b>Seg–Sex</b>6h30 às 20h · Sáb até 19h</div><div class="mini"><b>Domingo</b>8h–12h e 15h–19h</div></section>
+<section class="card" id="pedido"><div class="eyebrow" style="color:#dc2626">Pedido organizado</div><h2>Monte e envie</h2>
+<label>O que você precisa?</label><select id="tipo"><option>Medicamento com receita</option><option>Medicamento sem receita</option><option>Fralda / infantil</option><option>Higiene e beleza</option><option>Suplemento / vitamina</option><option>Outro produto</option></select>
+<label>Produto</label><input id="produto" placeholder="Ex.: nome do produto">
+<label>Seu nome</label><input id="nome" placeholder="Ex.: Maria">
+<label>Recebimento</label><select id="entrega"><option>Retirar na farmácia</option><option>Entrega em Alexandria</option><option>Entrega em Pilões</option></select>
+<label>Observação</label><textarea id="obs" rows="2" placeholder="Posso anexar a receita na conversa"></textarea>
+<h3>Mensagem que chega na farmácia</h3><pre id="preview"></pre>
+<a class="btn" id="send" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+<p><small>Amostra demonstrativa. Dúvida de saúde é com o farmacêutico; preço e disponibilidade a farmácia confirma.</small></p></section>
+<section class="card"><div class="eyebrow" style="color:#dc2626">Gazeta de Alexandria</div>
+<h2>Dentro do jornal da cidade</h2><p class="lead">Plantão, horário de domingo e oferta da semana na Gazeta — e o leitor cai direto neste pedido.</p></section>
+</main><script>
+const ids=['tipo','produto','nome','entrega','obs'];
+function upd(){const v=id=>document.getElementById(id).value.trim();
+const msg=`Olá, Farmácia Exemplar! Quero pedir:\n• Tipo: ${v('tipo')}\n• Produto: ${v('produto')||'(vou informar)'}\n• Nome: ${v('nome')||'(meu nome)'}\n• Recebimento: ${v('entrega')}${v('obs')?`\n• Obs.: ${v('obs')}`:''}\nPode me confirmar preço e disponibilidade?`;
+document.getElementById('preview').textContent=msg;
+document.getElementById('send').href='https://wa.me/5584999834337?text='+encodeURIComponent(msg)}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',upd));upd();
+</script></body></html>
