@@ -1,0 +1,53 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abizai Calçados — Alexandria/RN</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8f3;color:#241611}
+.wrap{max-width:980px;margin:auto;padding:22px}header{background:linear-gradient(160deg,#3b0f1e,#7f1d3a 55%,#e11d63);color:#fff;padding:44px 0 34px}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:800;color:#ffd9e6}h1{font-size:clamp(38px,8vw,72px);line-height:.95;margin:12px 0}
+.lead{font-size:19px;line-height:1.55;max-width:680px}.btn{display:inline-block;background:#16a34a;color:#fff;text-decoration:none;font-weight:900;padding:16px 24px;border-radius:999px;font-size:18px}
+.card{background:#fff;border:1px solid #f3d9c8;border-radius:28px;padding:28px;box-shadow:0 24px 70px rgba(59,15,30,.10);margin:24px 0}
+video{width:min(420px,100%);aspect-ratio:9/16;object-fit:cover;border-radius:24px;display:block;margin:auto;background:#000}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{background:#fff1f5;border:1px solid #fbcfe8;border-radius:20px;padding:18px}.mini b{font-size:26px;color:#be123c;display:block}
+label{font-weight:800;display:block;margin:14px 0 6px}select,input,textarea{width:100%;padding:14px;border:1px solid #e7c9b8;border-radius:14px;font-size:16px;background:#fff}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}.sizes button{padding:12px 16px;border-radius:999px;border:1px solid #e7c9b8;background:#fff;font-weight:800;cursor:pointer}.sizes button.on{background:#be123c;color:#fff;border-color:#be123c}
+pre{white-space:pre-wrap;background:#111827;color:#d1fae5;padding:18px;border-radius:18px;line-height:1.5}
+small{color:#7c5a4d}@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:20px}}
+</style></head><body>
+<header><div class="wrap"><div class="eyebrow">Alexandria/RN · Rua Antonio Fernandes Mousinho</div>
+<h1>Entra comigo<br>na Abizai.</h1>
+<p class="lead">A apresentadora mostra a loja, você escolhe o modelo e o número, e o pedido cai organizado no WhatsApp. Sem sair de casa.</p>
+<a class="btn" href="#pedido">Pedir pelo WhatsApp</a></div></header>
+<main class="wrap">
+<section class="card"><div class="eyebrow" style="color:#be123c">Tour com apresentadora</div>
+<h2>Da fachada até a prateleira</h2>
+<video src="tour.mp4" controls playsinline preload="metadata"></video>
+<p><small>Vídeo demonstrativo com apresentadora virtual. Na versão da loja, entram fachada, interior, produtos e preços reais enviados pela Abizai.</small></p></section>
+<section class="grid">
+<div class="mini"><b>8,5 mil</b>seguidores no @abizailoja</div>
+<div class="mini"><b>Seg–Sex</b>8h às 17h30 · Sáb até 13h</div>
+<div class="mini"><b>1 toque</b>do vídeo para o pedido</div>
+</section>
+<section class="card" id="pedido"><div class="eyebrow" style="color:#be123c">Pedido organizado</div>
+<h2>Escolha, monte e envie</h2>
+<label>Produto</label><select id="produto"><option>Sandália feminina</option><option>Tênis</option><option>Bolsa</option><option>Outro modelo do Instagram</option></select>
+<label>Seu número</label><div class="sizes" id="sizes"></div>
+<label>Seu nome</label><input id="nome" placeholder="Ex.: Maria">
+<label>Como quer receber?</label><select id="entrega"><option>Retirar na loja</option><option>Entrega em Alexandria</option></select>
+<label>Observação</label><textarea id="obs" rows="2" placeholder="Cor, modelo que viu no Instagram..."></textarea>
+<h3>Mensagem que chega na loja</h3><pre id="preview"></pre>
+<a class="btn" id="send" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
+<p><small>Amostra demonstrativa. Preços e estoque reais entram com autorização da loja.</small></p></section>
+<section class="card"><div class="eyebrow" style="color:#be123c">Gazeta de Alexandria</div>
+<h2>Sua loja dentro do jornal da cidade</h2>
+<p class="lead">Quem lê a Gazeta encontra a Abizai no Guia da Região e cai direto neste pedido. Jornal traz a pessoa; a página fecha a venda no WhatsApp.</p></section>
+</main>
+<script>
+let size='37';const sizes=document.getElementById('sizes');
+['34','35','36','37','38','39','40'].forEach(n=>{const b=document.createElement('button');b.textContent=n;if(n===size)b.className='on';b.onclick=()=>{size=n;[...sizes.children].forEach(x=>x.classList.toggle('on',x.textContent===n));upd()};sizes.appendChild(b)});
+const ids=['produto','nome','entrega','obs'];
+function upd(){const v=id=>document.getElementById(id).value.trim();
+const msg=`Olá, Abizai! Quero pedir:\n• Produto: ${v('produto')}\n• Número: ${size}\n• Nome: ${v('nome')||'(meu nome)'}\n• Recebimento: ${v('entrega')}${v('obs')?`\n• Obs.: ${v('obs')}`:''}\nPode me confirmar preço e disponibilidade?`;
+document.getElementById('preview').textContent=msg;
+document.getElementById('send').href='https://wa.me/5584996480516?text='+encodeURIComponent(msg)}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',upd));upd();
+</script></body></html>
