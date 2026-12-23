@@ -52,6 +52,15 @@ select,input{width:100%;margin-top:7px;padding:14px;border:1px solid #ddd2bd;bor
 .cta p{color:#ddd2bd}
 .footer{padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
 .float{position:fixed;right:18px;bottom:18px;z-index:6}
+
+.garcom{background:radial-gradient(circle at 85% 0%,rgba(0,229,255,.22),transparent 34%),linear-gradient(150deg,#120806,#241009 60%,#0c0605);color:#fff;border-radius:30px;padding:30px;border:1px solid rgba(255,180,0,.35);box-shadow:0 28px 80px rgba(0,0,0,.35)}
+.garcom .lead{color:#ffe2c4}.chat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:18px;min-height:190px}
+.bubble{max-width:88%;padding:13px 15px;border-radius:18px;line-height:1.45;margin:10px 0}.bot{background:#fff;color:#1c1008;border-bottom-left-radius:5px}.me{background:#22c55e;color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}.chip{border:1px solid rgba(255,209,102,.55);background:rgba(255,180,0,.12);color:#ffe9bd;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer}
+.ask{display:grid;grid-template-columns:1fr auto auto;gap:9px}.ask input{margin:0}.ask button{border:0;border-radius:14px;padding:0 18px;font-weight:900;cursor:pointer}.mic{background:#ffb400;color:#241100}.go{background:#22c55e;color:#fff}
+.status{display:none;margin-top:18px;background:#fff;color:#1c1008;border-radius:20px;padding:18px}.status.on{display:block}.track{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:13px;font-weight:800}.track div{opacity:.28}.track div.on{opacity:1;color:#15803d}.dot{width:34px;height:34px;border-radius:50%;background:#e7ddd2;display:grid;place-items:center;margin:0 auto 6px;font-size:18px}.track div.on .dot{background:#22c55e;color:#fff}
+.gazeta{background:linear-gradient(90deg,#061a4d,#0b3aa8);color:#fff;border-radius:26px;padding:26px;display:flex;gap:18px;align-items:center}.gazeta .g{font-size:64px;font-weight:1000;line-height:1}.gazeta p{color:#dbeafe;margin:5px 0 0}
+@media(max-width:640px){.ask{grid-template-columns:1fr}.ask button{padding:14px}.track{font-size:11px}.garcom{padding:22px}}
 @media(max-width:760px){.grid,.proof,.form{grid-template-columns:1fr}.hero{padding:50px 0 46px}.nav .btn{padding:10px 16px}.logo{font-size:22px}section{padding:46px 0}.quote{padding:22px}.actions .btn{flex:1}}
 </style>
 </head>
@@ -103,6 +112,22 @@ select,input{width:100%;margin-top:7px;padding:14px;border:1px solid #ddd2bd;bor
 <div class="preview-msg"><b>É assim que sua mensagem chega:</b><span id="preview"></span></div>
 <a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5584992349023">Enviar pedido no WhatsApp</a>
 </div></div></section>
+<section><div class="wrap"><div class="garcom">
+<div class="eyebrow">Garçom digital</div><h2>Fala com a casa. Ela entende.</h2>
+<p class="lead">Toque numa pergunta ou fale seu pedido. O garçom digital responde na hora e deixa tudo pronto para o WhatsApp — mesmo quando o dono está na brasa.</p>
+<div class="chat" id="chat"><div class="bubble bot">Boa noite! 🔥 Eu sou o garçom digital da Santo Antônio. Quer churrasco, buffet ou encomenda pra família?</div></div>
+<div class="chips">
+<button class="chip" data-q="Quero churrasco para 4 pessoas">🍖 Churrasco p/ 4</button>
+<button class="chip" data-q="Tem buffet completo hoje?">🍽️ Buffet hoje?</button>
+<button class="chip" data-q="Quero encomendar para domingo">👨‍👩‍👧 Encomenda</button>
+<button class="chip" data-q="Vocês entregam?">🛵 Entrega?</button>
+</div>
+<div class="ask"><input id="pergunta" placeholder="Escreva ou fale: quero espetinho para 2..."><button class="mic" id="mic">🎙️ Falar</button><button class="go" id="askbtn">Perguntar</button></div>
+<div class="status" id="status"><b>Seu pedido ao vivo</b><div class="track" style="margin-top:14px">
+<div id="st1"><div class="dot">✓</div>Recebido</div><div id="st2"><div class="dot">🔥</div>Na brasa</div><div id="st3"><div class="dot">🛵</div>Saindo</div><div id="st4"><div class="dot">★</div>Entregue</div>
+</div><p style="color:#6f5a4d;margin-bottom:0">Simulação da experiência. Na versão da casa, o status acompanha o pedido real.</p></div>
+</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="gazeta"><div class="g">G</div><div><h2 style="margin:0">Sua loja dentro da Gazeta de Alexandria</h2><p>Não é só uma página: é a vitrine da cidade apontando para o seu WhatsApp. Quem lê a notícia vê sua loja e pede em segundos.</p></div></div></div></section>
 <section class="faq"><div class="wrap">
 <div class="eyebrow">Dúvidas frequentes</div><h2>Perguntas e respostas</h2>
 <details><summary>Os preços já estão na página?</summary><p>Nesta prévia, não. Itens e preços oficiais entram na página final com o cardápio da casa; aqui você testa como o pedido chega organizado.</p></details>
@@ -131,6 +156,22 @@ $('enviar').href='https://wa.me/5584992349023?text='+encodeURIComponent(t);
 }
 document.querySelectorAll('select,input').forEach(x=>x.addEventListener('input',montar));
 montar();
+const chat=$('chat');
+function bubble(txt,cls){const d=document.createElement('div');d.className='bubble '+cls;d.textContent=txt;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function responder(q){
+ bubble(q,'me'); const t=q.toLowerCase(); let r='Entendi! Já deixei seu pedido pronto aqui embaixo. Toque em enviar e a casa confirma valor e horário no WhatsApp.';
+ if(t.includes('buffet'))r='Tem buffet completo na casa 🍽️ Quer que eu monte o pedido do buffet para quantas pessoas?';
+ else if(t.includes('entreg'))r='A casa confirma entrega e horário no WhatsApp 🛵 Já deixo seu pedido pronto para enviar.';
+ else if(t.includes('domingo')||t.includes('encomend'))r='Encomenda anotada 👨‍👩‍👧‍👦 A casa confirma quantidade, valor e horário no WhatsApp.';
+ else if(t.includes('churrasco')||t.includes('espetinho'))r='Boa escolha 🔥 Carne na brasa saindo do jeito certo. Montei o caminho do pedido aqui embaixo.';
+ setTimeout(()=>{bubble(r,'bot');simular()},450);
+}
+function simular(){const st=$('status');st.classList.add('on');['st1','st2','st3','st4'].forEach((id,i)=>{setTimeout(()=>$(id).classList.add('on'),i*900)})}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>responder(c.dataset.q));
+$('askbtn').onclick=()=>{const v=$('pergunta').value.trim();if(v){responder(v);$('pergunta').value=''}};
+$('pergunta').addEventListener('keydown',e=>{if(e.key==='Enter')$('askbtn').click()});
+$('mic').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){bubble('Neste aparelho o microfone da página não abriu. Escreva seu pedido que eu entendo do mesmo jeito.','bot');return}const rec=new SR();rec.lang='pt-BR';rec.onresult=e=>{const v=e.results[0][0].transcript;$('pergunta').value=v;responder(v)};rec.onerror=()=>bubble('Não consegui ouvir. Tenta de novo ou escreve aqui.','bot');rec.start();bubble('Pode falar… estou ouvindo 🎙️','bot')};
+
 </script>
 </body>
 </html>
